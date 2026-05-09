@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Creator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <h1>Time Creator</h1>
+    <p>Создавайте таймеры, секундомеры и обратные отсчёты с точностью до миллисекунды</p>
+</header>
+
+<div class="toolbar">
+    <div class="toolbar-left">
+        <button type="button" class="btn secondary" id="btn-start-all">▶ Все</button>
+        <button type="button" class="btn secondary" id="btn-pause-all">⏸ Все</button>
+        <button type="button" class="btn secondary" id="btn-reset-all">↺ Все</button>
+        <button type="button" class="btn danger" id="btn-clear-all">🗑 Очистить</button>
+    </div>
+    <div class="toolbar-right">
+        <button type="button" class="btn secondary" id="btn-export">Экспорт</button>
+        <label class="btn secondary file-btn">
+            Импорт
+            <input id="file-import" type="file" accept="application/json" />
+        </label>
+        <button type="button" class="btn primary" id="btn-settings">Настройки</button>
+    </div>
+</div>
+
+<form id="creator-form">
+    <input type="text" name="label" placeholder="Название (например, Помодоро)" required>
+    <select name="mode">
+        <option value="countdown">Обратный отсчёт</option>
+        <option value="stopwatch">Секундомер</option>
+    </select>
+    <div class="duration-wrap">
+        <div class="duration-tabs" role="tablist" aria-label="Тип времени">
+            <label class="chip">
+                <input type="radio" name="timeType" value="duration" checked />
+                Длительность
+            </label>
+            <label class="chip">
+                <input type="radio" name="timeType" value="date" />
+                До даты
+            </label>
+        </div>
+        <input type="text" name="duration" placeholder="Время (напр. 25m или 1h 30m)" required>
+        <input type="datetime-local" name="targetDate" class="hidden" />
+    </div>
+    <button type="submit" class="primary">Создать</button>
+</form>
+
+<div id="timers-grid"></div>
+
+<div id="settings-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop" data-close="1"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="Настройки">
+        <div class="modal-header">
+            <h2>Настройки</h2>
+            <button type="button" class="btn secondary" data-close="1">Закрыть</button>
+        </div>
+
+        <div class="modal-content">
+            <div class="setting-row">
+                <div class="setting-label">
+                    <div class="setting-title">Тема</div>
+                    <div class="setting-desc">По стандарту остаётся текущая (тёмная)</div>
+                </div>
+                <select id="setting-theme">
+                    <option value="dark">Тёмная</option>
+                    <option value="light">Светлая</option>
+                    <option value="auto">Как в системе</option>
+                </select>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-label">
+                    <div class="setting-title">Цветовая палитра</div>
+                    <div class="setting-desc">Меняет акцентные цвета интерфейса</div>
+                </div>
+                <select id="setting-palette">
+                    <option value="violet">Violet (по умолчанию)</option>
+                    <option value="ocean">Ocean</option>
+                    <option value="sunset">Sunset</option>
+                    <option value="mint">Mint</option>
+                </select>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-label">
+                    <div class="setting-title">Позиционирование</div>
+                    <div class="setting-desc">По стандарту остаётся как сейчас (центр)</div>
+                </div>
+                <select id="setting-layout">
+                    <option value="center">Центр</option>
+                    <option value="left">Слева</option>
+                    <option value="wide">Широко</option>
+                </select>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-label">
+                    <div class="setting-title">Уведомления</div>
+                    <div class="setting-desc">Показывать системное уведомление по завершению</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="setting-notifications" />
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-label">
+                    <div class="setting-title">Звук</div>
+                    <div class="setting-desc">Короткий сигнал по завершению</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="setting-sound" />
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
